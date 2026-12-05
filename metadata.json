@@ -1,0 +1,6 @@
+{
+  "name": "Mellow · 正念饮食与情绪陪伴",
+  "description": "温柔、不评判的正念饮食与情绪觉察陪伴。",
+  "permissions": [],
+  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
