@@ -1,0 +1,145 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-brand: "Cormorant Garamond", serif;
+  --font-serif: "Noto Serif SC", "Songti SC", serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-beige: var(--beige);
+  --color-cocoa: var(--cocoa);
+  --color-blush: var(--blush);
+}
+
+:root {
+  --radius: 1.25rem;
+  --background: #f8f5ef;
+  --foreground: #675044;
+  --card: #fffcf7;
+  --card-foreground: #675044;
+  --popover: #fffcf7;
+  --popover-foreground: #675044;
+  --primary: #91a78e;
+  --primary-foreground: #ffffff;
+  --secondary: #e8ede3;
+  --secondary-foreground: #675044;
+  --muted: #f4efe7;
+  --muted-foreground: #927f70;
+  --accent: #e8ede3;
+  --accent-foreground: #3f553d;
+  --destructive: #b97a64;
+  --destructive-foreground: #ffffff;
+  --border: #e8ded2;
+  --input: #e8ded2;
+  --ring: #91a78e;
+  --sage: #91a78e;
+  --sage-soft: #e8ede3;
+  --beige: #f4efe7;
+  --cocoa: #675044;
+  --blush: #f4e3d7;
+  --shadow-soft: 0 4px 20px -8px rgb(103 80 68 / 0.08);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--color-cocoa);
+    letter-spacing: 0.04em;
+  }
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility card-soft {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-soft);
+}
+@utility breathe {
+  animation: breathe 8s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@utility fade-up {
+  animation: fadeUp 0.5s ease-out both;
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility ambient {
+  background-color: var(--background);
+}
+@utility organic-shape {
+  border-radius: 58% 42% 61% 39% / 47% 55% 45% 53%;
+  background: var(--beige);
+  filter: blur(2px);
+}
+@utility press {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+  &:active {
+    transform: scale(0.98);
+  }
+}
