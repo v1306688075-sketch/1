@@ -1,9 +1,9 @@
 import { GoogleGenAI } from "@google/genai";
 import type { AiErrorType } from "@/shared/response-types";
 
-export const GEMINI_MODEL = "gemini-3.5-flash";
-export const COMPANION_GEMINI_MODEL = "gemini-4-hydrogen";
-export const DEFAULT_GEMINI_TIMEOUT_MS = 12_000;
+export const GEMINI_MODEL = "gemini-2.5-flash";
+export const COMPANION_GEMINI_MODEL = "gemini-2.5-flash";
+export const DEFAULT_GEMINI_TIMEOUT_MS = 45000;
 
 interface CfRequest extends Request {
   runtime?: {
